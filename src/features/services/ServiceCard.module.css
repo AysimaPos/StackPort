@@ -1,0 +1,108 @@
+/* One service per line: what it is, where it listens, whether it comes up by itself, what to do. */
+.card {
+  display: grid;
+  min-width: 0;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  gap: var(--size-2) var(--size-4);
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+.card:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.card:last-child {
+  padding-bottom: 0;
+}
+.identity {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+}
+.name {
+  font-size: var(--text-m);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.version {
+  color: var(--fg-muted);
+  font-weight: 400;
+}
+.facts {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0 10px;
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+}
+.facts dt {
+  color: var(--fg-faint);
+}
+.facts dd {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  user-select: text;
+  white-space: nowrap;
+}
+.autostart {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg-muted);
+  font-size: var(--text-xs);
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.more {
+  display: grid;
+  min-width: 0;
+  grid-column: 2 / -1;
+  justify-items: start;
+  gap: var(--size-2);
+}
+.message,
+.error {
+  font-size: var(--text-s);
+}
+.message {
+  color: var(--fg-muted);
+}
+.error {
+  color: var(--danger);
+}
+.details {
+  composes: pre from '../../styles/patterns.module.css';
+  width: 100%;
+  max-height: 180px;
+}
+
+@container card (max-width: 980px) {
+  .card {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+  }
+  .facts {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .actions {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .autostart {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: end;
+  }
+}

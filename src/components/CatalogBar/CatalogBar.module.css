@@ -1,0 +1,29 @@
+.bar {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-1) var(--size-3);
+  font-size: var(--text-s);
+}
+.status {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--size-3);
+}
+.action {
+  flex: none;
+}
+.source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.when,
+.hint {
+  color: var(--fg-muted);
+}

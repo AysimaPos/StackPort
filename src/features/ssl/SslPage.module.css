@@ -1,0 +1,74 @@
+.page {
+  composes: page from '../../styles/patterns.module.css';
+  gap: var(--size-8);
+}
+.page > :nth-child(2) {
+  margin-top: calc(var(--size-4) * -1);
+}
+.columns {
+  composes: columns from '../../styles/layout.module.css';
+}
+.stack {
+  composes: stack from '../../styles/layout.module.css';
+}
+.table {
+  composes: table from '../../components/Table/Table.module.css';
+}
+.facts {
+  composes: facts from '../../styles/patterns.module.css';
+}
+.hint {
+  composes: hint from '../../styles/patterns.module.css';
+}
+.actions {
+  composes: actions from '../../styles/patterns.module.css';
+}
+.retry {
+  composes: retry from '../../styles/patterns.module.css';
+}
+.path {
+  composes: path from '../../styles/patterns.module.css';
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+.trustRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-2) var(--size-4);
+  margin-top: 10px;
+  padding-top: var(--size-4);
+  border-top: 1px solid var(--border);
+}
+.trustRow:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.trustRow + .hint,
+.facts + .hint {
+  margin-top: var(--size-3);
+}
+.facts + .actions,
+.hint + .actions,
+.trustRow + .actions {
+  margin-top: var(--size-4);
+}
+.copyRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-3);
+}
+.copyRow button {
+  margin-block: -4px;
+}
+.expiry {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--size-2);
+}

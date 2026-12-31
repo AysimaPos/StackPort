@@ -1,0 +1,46 @@
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--size-3);
+  padding: var(--size-3) var(--size-4);
+  border-radius: var(--radius-l);
+  font-size: var(--text-s);
+}
+.icon {
+  flex: none;
+  margin-top: 1px;
+}
+.body {
+  min-width: 0;
+  flex: 1;
+}
+.title {
+  margin: 0 0 2px;
+  font-weight: 600;
+}
+.text {
+  margin: 0;
+  color: var(--fg);
+}
+.action {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--size-2);
+}
+.info {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}

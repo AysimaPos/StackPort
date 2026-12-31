@@ -1,0 +1,61 @@
+.page {
+  composes: page from '../../styles/patterns.module.css';
+  gap: var(--size-8);
+}
+.page > :nth-child(2) {
+  margin-top: calc(var(--size-4) * -1);
+}
+/* The columns are shared by all rows, so the facts, switches and buttons line up. */
+.services {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 32px minmax(150px, 1fr) minmax(0, 1.3fr) max-content max-content;
+  column-gap: var(--size-4);
+}
+@container card (max-width: 980px) {
+  .services {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* What is new, side by side when both cards are there. */
+.news {
+  composes: cards from '../../styles/layout.module.css';
+}
+.news:empty {
+  display: none;
+}
+/* Lists of different lengths: each box is as tall as its own rows. */
+.news > section > :last-child {
+  align-self: start;
+}
+.packages {
+  display: grid;
+  min-width: 0;
+  gap: var(--size-4);
+}
+.packageList {
+  display: grid;
+  container: packages / inline-size;
+  min-width: 0;
+  gap: var(--size-3);
+}
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-2) var(--size-6);
+  padding-left: 2px;
+}
+.sectionTitle {
+  font-size: var(--text-l);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.sectionDescription {
+  composes: hint from '../../styles/patterns.module.css';
+}
+.sectionTitle + .sectionDescription {
+  margin-top: 2px;
+}

@@ -1,0 +1,146 @@
+.page {
+  composes: page from '../../styles/patterns.module.css';
+}
+.hint {
+  composes: hint from '../../styles/patterns.module.css';
+}
+.retry {
+  composes: retry from '../../styles/patterns.module.css';
+}
+.path {
+  composes: path from '../../styles/patterns.module.css';
+}
+.form {
+  composes: form from '../../styles/patterns.module.css';
+}
+.input {
+  composes: input from '../../styles/patterns.module.css';
+}
+.select {
+  composes: select from '../../styles/patterns.module.css';
+}
+.checks {
+  composes: checks from '../../styles/patterns.module.css';
+}
+.check {
+  composes: check from '../../styles/patterns.module.css';
+}
+.formActions {
+  composes: actions from '../../styles/patterns.module.css';
+}
+.note {
+  composes: warning from '../../styles/patterns.module.css';
+}
+
+/* One box per site, one under the other: the eye runs down the names. */
+.list {
+  display: grid;
+  min-width: 0;
+  gap: var(--size-3);
+}
+.site {
+  container: site / inline-size;
+  display: grid;
+  min-width: 0;
+  gap: var(--size-3);
+  padding: var(--size-4) var(--size-4) 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--bg-elev);
+}
+.top {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--size-3) var(--size-6);
+}
+.identity {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 320px;
+  justify-items: start;
+  gap: 2px;
+}
+.name {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.url {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--accent);
+  font-size: var(--text-m);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.url:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.url:disabled {
+  color: var(--fg-muted);
+  cursor: default;
+}
+.meta {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.meta .path {
+  margin-left: var(--size-1);
+}
+/* The quiet row: its buttons carry no box, so the first word lines up with the name above. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin-inline: -10px;
+  padding-top: 6px;
+}
+.spacer {
+  flex: 1;
+}
+.drawer {
+  display: grid;
+  min-width: 0;
+  gap: var(--size-5);
+  margin-bottom: 6px;
+  padding-top: var(--size-4);
+  border-top: 1px solid var(--border);
+}
+.folderRow {
+  display: flex;
+  min-width: 0;
+  gap: var(--size-2);
+}
+.folderRow .input {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+.folderRow .input[readonly] {
+  background-color: var(--bg-sunken);
+}
+.detected {
+  composes: note from '../../styles/patterns.module.css';
+}
+.form > .detected,
+.form > .note {
+  margin-bottom: 10px;
+}
+@container site (max-width: 520px) {
+  .spacer {
+    display: none;
+  }
+}

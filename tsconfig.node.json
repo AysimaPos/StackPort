@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "skipLibCheck": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowSyntheticDefaultImports": true,
+    // `vite.config.ts` reads `process.env.TAURI_DEV_HOST`; without this the file compiles
+    // against the DOM lib only, which has no `process`. It is the one thing this project is
+    // type-checked for, so it is pinned rather than left to whatever is ambiently present.
+    "types": ["node"]
+  },
+  "include": ["vite.config.ts"]
+}

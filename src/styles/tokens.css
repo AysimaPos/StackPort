@@ -1,0 +1,106 @@
+/* One place for every colour: the first value of `light-dark()` is the light theme, the second
+   the dark one. The scheme follows the system until the user picks a theme (`app/useTheme.ts`). */
+:root {
+  color-scheme: light dark;
+
+  --font-sans: -apple-system, system-ui, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --size-1: 4px;
+  --size-2: 8px;
+  --size-3: 12px;
+  --size-4: 16px;
+  --size-5: 20px;
+  --size-6: 24px;
+  --size-8: 32px;
+  --size-10: 40px;
+
+  --radius-s: 6px;
+  --radius-m: 8px;
+  --radius-l: 10px;
+  --radius-xl: 14px;
+  --radius-pill: 999px;
+
+  --text-xs: 12px;
+  --text-s: 13px;
+  --text-m: 14px;
+  --text-l: 15px;
+  --text-xl: 17px;
+  --text-title: 22px;
+  --text-hero: 24px;
+
+  --sidebar-w: 224px;
+  --page-inset: 28px;
+
+  /* Surfaces, from the window outwards: ground, sheet, group, and the well sunk into a group. */
+  --bg: light-dark(#ececf1, #1a1b21);
+  --sheet: light-dark(#f8f8fa, #212229);
+  --sheet-veil: light-dark(rgb(248 248 250 / 0.86), rgb(33 34 41 / 0.86));
+  --bg-elev: light-dark(#ffffff, #292a33);
+  --bg-sunken: light-dark(#f3f3f6, #212229);
+  --bg-hover: light-dark(#f0f0f4, #32333d);
+  --bg-control: light-dark(#ffffff, #363743);
+  --bg-field: light-dark(#ffffff, #1f2027);
+
+  --fg: light-dark(#262733, #e8e8ee);
+  --fg-muted: light-dark(#5d5f6e, #abadbb);
+  --fg-faint: light-dark(#666877, #9d9fae);
+  --border: light-dark(#e3e3ea, #373843);
+  --border-strong: light-dark(#cdced8, #4c4d5a);
+
+  --ink: light-dark(#2b2c3a, #e6e6ed);
+  --ink-hover: light-dark(#3b3c4d, #ffffff);
+  --ink-press: light-dark(#1f202b, #cfcfd9);
+  --ink-fg: light-dark(#ffffff, #21222a);
+
+  --accent: light-dark(#3a5bd9, #9aabff);
+  --accent-solid: light-dark(#3a5bd9, #4f6bdd);
+  --accent-soft: light-dark(#e6ebfc, #30375a);
+  --accent-soft-hover: light-dark(#dee5fb, #363e64);
+
+  --ok: light-dark(#1b935c, #55cc93);
+  --ok-soft: light-dark(#e3f4eb, #253c34);
+  --warn: light-dark(#8f5a00, #f0c274);
+  --warn-sign: light-dark(#bd7410, #f0b04e);
+  --warn-soft: light-dark(#fcf1dc, #423724);
+  --danger: light-dark(#bb3434, #ff9f98);
+  --danger-solid: light-dark(#c63d3d, #c94a4a);
+  --danger-soft: light-dark(#fbe9e8, #472c30);
+  --idle: light-dark(#80828f, #777988);
+
+  /* A service has one colour everywhere. White glyphs sit on these in both themes. */
+  --hue-dns: #2590d2;
+  --hue-nginx: #4865e2;
+  --hue-php: #8458d4;
+  --hue-mysql: #d97a2e;
+  --hue-ssl: #cb4d7d;
+  --hue-tool: light-dark(#6b6d7d, #666878);
+
+  /* The request route and the setup rail: the same midnight surface in both themes. */
+  --night: light-dark(#26283f, #2b2e48);
+  --night-raised: light-dark(#34375a, #3a3e60);
+  --night-line: light-dark(#4a4d6d, #4d5178);
+  --night-fg: #f4f4fa;
+  --night-muted: #b9bcd6;
+  --night-idle: #7f83a6;
+  --night-ok: #5fdba0;
+  --night-warn: #ffc56b;
+  --night-danger: #ff958d;
+
+  --overlay: light-dark(rgb(38 40 63 / 0.32), rgb(10 11 18 / 0.6));
+  --shadow-control: 0 1px 2px light-dark(rgb(38 40 63 / 0.07), rgb(0 0 0 / 0.22));
+  --shadow-pop:
+    0 1px 2px light-dark(rgb(38 40 63 / 0.1), rgb(0 0 0 / 0.3)),
+    0 18px 48px light-dark(rgb(38 40 63 / 0.2), rgb(0 0 0 / 0.5));
+  --focus-ring: 0 0 0 3px light-dark(rgb(58 91 217 / 0.28), rgb(154 171 255 / 0.34));
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23868898' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6.2 8 3.4l3 2.8M5 9.8l3 2.8 3-2.8'/%3E%3C/svg%3E");
+  --transition: 140ms ease;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

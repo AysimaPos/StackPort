@@ -1,0 +1,94 @@
+/* Later layers win, and rules outside any layer win over all of them. A shared pattern is copied
+   into every module that composes it, so without the layers a page loaded later would undo the
+   overrides of one loaded earlier. This file is imported first (`main.tsx`) to fix the order. */
+@layer reset, base, patterns;
+@import './reset.css' layer(reset);
+@import './tokens.css';
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-m);
+    line-height: 1.5;
+    user-select: none;
+  }
+  /* Native shells never rubber-band: kill the elastic pan on the document. */
+  html,
+  body {
+    overscroll-behavior: none;
+  }
+  code,
+  pre,
+  .mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Boolean settings are drawn as the macOS switch. */
+  input[type='checkbox'] {
+    -webkit-appearance: none;
+    appearance: none;
+    position: relative;
+    width: 34px;
+    height: 20px;
+    margin: 0;
+    flex: none;
+    vertical-align: middle;
+    border-radius: var(--radius-pill);
+    background: var(--border-strong);
+    transition: background-color var(--transition);
+  }
+  input[type='checkbox']::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+    transition: transform var(--transition);
+  }
+  input[type='checkbox']:checked {
+    background: var(--accent-solid);
+  }
+  input[type='checkbox']:checked::after {
+    transform: translateX(14px);
+  }
+  input[type='checkbox']:disabled {
+    opacity: 0.45;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--fg-faint);
+    opacity: 1;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--accent-soft-hover);
+    color: var(--fg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

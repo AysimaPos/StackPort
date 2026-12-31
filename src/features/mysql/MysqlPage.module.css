@@ -1,0 +1,97 @@
+.page {
+  composes: page from '../../styles/patterns.module.css';
+  gap: var(--size-8);
+}
+.page > :nth-child(2) {
+  margin-top: calc(var(--size-4) * -1);
+}
+.grid {
+  composes: cards from '../../styles/layout.module.css';
+}
+.editorGrid {
+  composes: editorLayout from '../../styles/layout.module.css';
+}
+.facts {
+  composes: facts from '../../styles/patterns.module.css';
+}
+.hint {
+  composes: hint from '../../styles/patterns.module.css';
+}
+.form {
+  composes: form from '../../styles/patterns.module.css';
+}
+.input {
+  composes: input from '../../styles/patterns.module.css';
+}
+.checks {
+  composes: checks from '../../styles/patterns.module.css';
+}
+.check {
+  composes: check from '../../styles/patterns.module.css';
+}
+.actions {
+  composes: actions from '../../styles/patterns.module.css';
+}
+.path {
+  composes: path from '../../styles/patterns.module.css';
+}
+.pre {
+  composes: pre from '../../styles/patterns.module.css';
+}
+.retry {
+  composes: retry from '../../styles/patterns.module.css';
+}
+.subTitle {
+  composes: subTitle from '../../styles/patterns.module.css';
+}
+.table {
+  composes: table from '../../components/Table/Table.module.css';
+}
+.banner {
+  composes: warning from '../../styles/patterns.module.css';
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-2) var(--size-4);
+  margin-top: var(--size-1);
+}
+.copyRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-3);
+}
+.copyRow button {
+  margin-block: -4px;
+}
+.envRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-3);
+  margin-bottom: var(--size-1);
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.databaseForm {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) auto;
+  align-items: start;
+  justify-content: start;
+  gap: var(--size-2);
+  margin-top: 10px;
+  padding-top: var(--size-4);
+  border-top: 1px solid var(--border);
+}
+/* Level with the field, below its label. */
+.databaseForm .create {
+  margin-top: 26px;
+}
+.resetSection {
+  display: grid;
+  gap: var(--size-2);
+  margin-top: var(--size-5);
+  padding-top: var(--size-4);
+  border-top: 1px solid var(--border);
+}

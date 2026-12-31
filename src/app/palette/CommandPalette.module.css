@@ -1,0 +1,168 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 14vh var(--size-6) var(--size-6);
+  background: var(--overlay);
+}
+.palette {
+  display: flex;
+  width: min(600px, 100%);
+  max-height: min(520px, 100%);
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-pop);
+  animation: palette-in 130ms ease-out;
+}
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+.field {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--size-3);
+  padding: 0 18px;
+  border-bottom: 1px solid var(--border);
+  color: var(--fg-faint);
+}
+.field > svg {
+  flex: none;
+}
+.field input {
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--text-xl);
+  user-select: text;
+}
+/* The caret in the only field of the window is the focus sign. */
+.field input:focus-visible {
+  outline: none;
+}
+.results {
+  min-height: 0;
+  flex: 1;
+  padding: 0 8px 8px;
+  overflow-y: auto;
+  overscroll-behavior: none;
+}
+.results:empty {
+  display: none;
+}
+.group {
+  margin: 0;
+  padding: 12px 10px 4px;
+  color: var(--fg-faint);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+.option {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  border-radius: var(--radius-m);
+  font-size: var(--text-m);
+  cursor: pointer;
+}
+.option[aria-selected='true'] {
+  background: var(--accent-soft);
+}
+.sign {
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  place-items: center;
+  border-radius: var(--radius-s);
+  color: var(--fg-muted);
+}
+.dns,
+.nginx,
+.php,
+.mysql,
+.ssl,
+.tool {
+  color: #ffffff;
+}
+.dns {
+  background: var(--hue-dns);
+}
+.nginx {
+  background: var(--hue-nginx);
+}
+.php {
+  background: var(--hue-php);
+}
+.mysql {
+  background: var(--hue-mysql);
+}
+.ssl {
+  background: var(--hue-ssl);
+}
+.tool {
+  background: var(--hue-tool);
+}
+.title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.detail {
+  min-width: 0;
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--fg-muted);
+  font-size: var(--text-s);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.empty {
+  margin: 0;
+  padding: var(--size-8) var(--size-6);
+  color: var(--fg-muted);
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.keys {
+  display: flex;
+  flex: none;
+  gap: var(--size-4);
+  padding: 9px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-sunken);
+  color: var(--fg-muted);
+  font-size: var(--text-xs);
+}
+.keys span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.keys kbd {
+  min-width: 20px;
+  padding: 1px 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--bg-elev);
+  font-family: inherit;
+  text-align: center;
+}

@@ -1,0 +1,33 @@
+.shell {
+  position: relative;
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+/* The page is one sheet lying on the window; the sidebar is the window itself. */
+.sheet {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  margin: 8px 8px 8px 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--sheet);
+}
+.content {
+  container: workspace / inline-size;
+  min-width: 0;
+  flex: 1;
+  padding: 0 var(--page-inset) var(--size-10);
+  overflow-y: auto;
+  overscroll-behavior: none;
+}
+.content > * {
+  width: 100%;
+  max-width: 1360px;
+  min-width: 0;
+  margin-inline: auto;
+}

@@ -1,0 +1,66 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--size-6);
+  background: var(--overlay);
+  animation: backdrop-in var(--transition);
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+.dialog {
+  display: flex;
+  width: min(540px, 100%);
+  max-height: min(740px, 100%);
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-pop);
+  outline: none;
+  animation: dialog-in 160ms ease-out;
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4);
+  padding: var(--size-4) var(--size-4) 0 var(--size-6);
+}
+.title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.body {
+  display: grid;
+  gap: var(--size-3);
+  padding: var(--size-3) var(--size-6) var(--size-6);
+  overflow-y: auto;
+  overscroll-behavior: none;
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+}
+.actions {
+  --danger-button-bg: var(--danger-solid);
+  --danger-button-fg: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--size-2);
+  padding: var(--size-3) var(--size-6);
+  border-top: 1px solid var(--border);
+}

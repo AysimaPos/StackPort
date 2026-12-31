@@ -1,0 +1,82 @@
+[package]
+name = "stackport"
+version = "0.1.0"
+description = "Local Laravel development environment manager for macOS"
+authors = ["AysimaPos"]
+license = "MIT"
+repository = "https://github.com/AysimaPos/StackPort"
+edition = "2021"
+rust-version = "1.95"
+
+[lib]
+name = "stackport_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+default = []
+# Exposes `process::cmd::fake` to the `--test` binaries in tests/. NEVER in `default`: the
+# release build must not carry a test double. The integration suites are its only consumer —
+# they run as `cargo test --features it-seam --test <name>`.
+#
+# Named `it-seam`, not `testkit`: the tree already has `dns/testkit.rs`, `ssl/testkit.rs`,
+# `doctor/checks/testkit.rs`, `sites/service_testkit.rs`, `services/testkit.rs`,
+# `nginx/testkit.rs` and `process/testkit.rs`, and a Cargo feature sharing that word would
+# read as "the testkit module" to everyone.
+it-seam = []
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-log = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-process = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-window-state = "2"
+plist = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+log = "0.4"
+tokio = { version = "1", features = ["process", "fs", "io-util", "sync", "time", "macros", "rt-multi-thread", "net"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "charset", "http2", "json"] }
+sha2 = "0.11"
+hex = "0.4"
+flate2 = "1"
+tar = "0.4"
+zip = { version = "8", default-features = false, features = ["deflate"] }
+minijinja = "2"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4"] }
+nix = { version = "0.31", features = ["signal", "process", "user"] }
+libc = "0.2"
+simple-dns = "0.12"
+rcgen = { version = "0.14", features = ["x509-parser"] }
+x509-parser = "0.18"
+time = "0.3"
+
+# Already in the tree through tauri. Only `app/locale.rs` uses it: macOS has no other way to be
+# told the app's language before AppKit starts.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSDictionary", "NSString", "NSUserDefaults"] }
+
+[dev-dependencies]
+tempfile = "3"
+mockito = "1"
+anyhow = "1"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+# No `panic = "abort"`: `core::jobs::JobManager::spawn` supervises each job's `JoinHandle` and
+# finishes a panicking closure as `Failed`, which only works if the process unwinds. With abort,
+# one bad closure took the whole application down and the supervising arm was unreachable in the
+# shipped build while the debug unit test passed. The unwind tables cost a desktop app nothing
+# next to that. (Plan 07, controller ruling Q2.)
+strip = true

@@ -1,0 +1,272 @@
+/* The rail is the request route of the dashboard turned upright: the same midnight surface, one
+   stop per step, and the line is drawn as far as the setup has come. */
+.wizard {
+  display: grid;
+  height: 100vh;
+  height: 100dvh;
+  min-width: 0;
+  grid-template-columns: 296px minmax(0, 1fr);
+  background: var(--sheet);
+}
+.titlebar {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  height: 44px;
+}
+.rail {
+  min-width: 0;
+  padding: 72px 28px 28px;
+  overflow-y: auto;
+  background: var(--night);
+  color: var(--night-fg);
+}
+.railTitle {
+  font-size: var(--text-xl);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.steps {
+  display: grid;
+  margin-top: 36px;
+}
+.steps > li {
+  position: relative;
+  display: flex;
+  min-height: 66px;
+  align-items: flex-start;
+  gap: 14px;
+  color: var(--night-muted);
+  font-size: var(--text-m);
+  line-height: 34px;
+}
+.steps > li:last-child {
+  min-height: 34px;
+}
+.steps > li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 38px;
+  bottom: 4px;
+  left: 16px;
+  width: 3px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(180deg, var(--night-line) 0 4px, transparent 4px 9px);
+}
+.steps > .done:not(:last-child)::before {
+  background: var(--night-idle);
+}
+.tile {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  place-items: center;
+  border: 1.5px solid var(--night-line);
+  border-radius: 10px;
+  color: var(--night-idle);
+}
+.done .tile {
+  border-color: transparent;
+  background: var(--night-raised);
+  color: var(--night-ok);
+}
+.steps > .current {
+  color: var(--night-fg);
+  font-weight: 600;
+}
+.current .tile {
+  border-color: transparent;
+  background: var(--night-fg);
+  color: #26283f;
+}
+
+.panel {
+  container: workspace / inline-size;
+  min-width: 0;
+  padding: 72px 40px 0;
+  overflow-y: auto;
+  overscroll-behavior: none;
+}
+.panel > * {
+  display: flex;
+  width: min(100%, 680px);
+  min-height: 100%;
+  flex-direction: column;
+  margin-inline: auto;
+}
+.title {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.description {
+  max-width: 62ch;
+  margin: 6px 0 var(--size-6);
+  color: var(--fg-muted);
+}
+/* The way on stays in reach however long the step is. */
+.actions {
+  position: sticky;
+  z-index: 5;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--size-2);
+  margin-top: auto;
+  padding: var(--size-4) 0 var(--size-6);
+  border-top: 1px solid var(--border);
+  background: var(--sheet);
+}
+.back {
+  margin-right: auto;
+}
+.cards {
+  display: grid;
+  min-width: 0;
+  gap: var(--size-6);
+  padding-bottom: var(--size-8);
+}
+
+.folder {
+  padding: var(--size-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--bg-elev);
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--size-2);
+}
+.row:has([role='alert']) {
+  align-items: center;
+}
+
+.catalog {
+  margin-bottom: 10px;
+  padding-inline: 2px;
+}
+.list {
+  display: grid;
+  margin-bottom: var(--size-8);
+  padding-inline: var(--size-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--bg-elev);
+}
+.option {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--size-3);
+  padding: 11px 0;
+}
+.option + .option {
+  border-top: 1px solid var(--border);
+}
+.optionText {
+  min-width: 0;
+  flex: 1;
+}
+.optionName {
+  font-weight: 500;
+}
+.optionMeta {
+  color: var(--fg-muted);
+  font-size: var(--text-s);
+}
+.optionMeta:empty {
+  display: none;
+}
+.optionText > [role='progressbar'] {
+  margin-top: 6px;
+}
+.optionSelect {
+  composes: select from '../../styles/patterns.module.css';
+  flex: none;
+  max-width: 210px;
+}
+
+.hint {
+  composes: hint from '../../styles/patterns.module.css';
+}
+.pre {
+  composes: pre from '../../styles/patterns.module.css';
+}
+.checks {
+  composes: checks from '../../styles/patterns.module.css';
+}
+.check {
+  composes: check from '../../styles/patterns.module.css';
+}
+.note {
+  composes: note from '../../styles/patterns.module.css';
+}
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-2);
+}
+.pre + .cardActions {
+  margin-top: var(--size-3);
+}
+.cardActions + .hint {
+  margin-top: var(--size-4);
+  padding-top: var(--size-4);
+  border-top: 1px solid var(--border);
+}
+.hint + .cardActions {
+  margin-top: var(--size-3);
+}
+.cardError {
+  margin-top: var(--size-3);
+}
+.checks {
+  margin-block: -12px;
+  border-top: 0;
+}
+.login {
+  composes: check from '../../styles/patterns.module.css';
+  min-height: 0;
+}
+.login + .hint {
+  margin-top: 2px;
+  padding-right: 56px;
+}
+.note {
+  margin-top: var(--size-3);
+}
+
+/* No room beside the content: the rail lies on top and keeps only its signs and the current name. */
+@media (max-width: 760px) {
+  .wizard {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .rail {
+    padding: 48px 24px 16px;
+  }
+  .steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--size-2) var(--size-4);
+    margin-top: var(--size-3);
+  }
+  .steps > li,
+  .steps > li:last-child {
+    min-height: 0;
+    gap: var(--size-2);
+    font-size: var(--text-s);
+  }
+  .steps > li:not(:last-child)::before {
+    content: none;
+  }
+  .panel {
+    padding: 28px 24px 0;
+  }
+}

@@ -1,0 +1,43 @@
+.list {
+  composes: rows from '../../styles/patterns.module.css';
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--size-3);
+}
+.text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--size-2);
+}
+.name {
+  font-weight: 600;
+}
+.versions,
+.note,
+.message {
+  color: var(--fg-muted);
+  font-size: var(--text-s);
+}
+.versions {
+  font-variant-numeric: tabular-nums;
+}
+.note {
+  max-width: 62ch;
+  flex-basis: 100%;
+}
+.progress {
+  display: grid;
+  flex-basis: 100%;
+  gap: 4px;
+  margin-top: 6px;
+}
+.actions {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}

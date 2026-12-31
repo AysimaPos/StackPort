@@ -1,0 +1,104 @@
+.rows {
+  composes: rows from '../../styles/patterns.module.css';
+}
+.facts {
+  composes: facts from '../../styles/patterns.module.css';
+}
+.path {
+  composes: path from '../../styles/patterns.module.css';
+}
+.muted {
+  composes: hint from '../../styles/patterns.module.css';
+}
+.row {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 4px var(--size-3);
+}
+.identity {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--size-2);
+}
+.identity strong {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.meta {
+  color: var(--fg-muted);
+  font-size: var(--text-s);
+}
+.address {
+  min-width: 0;
+  flex: 0 1 auto;
+  margin-right: -10px;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.toggle {
+  width: 28px;
+  flex: none;
+  padding: 0;
+  margin-right: -6px;
+}
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px var(--size-3);
+}
+.issues {
+  composes: rows from '../../styles/patterns.module.css';
+  margin-top: 6px;
+}
+.issue {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: var(--text-s);
+}
+.issue a {
+  color: var(--accent);
+}
+.issue a:hover {
+  text-decoration: underline;
+}
+.issueSign {
+  position: relative;
+  top: 2px;
+  flex: none;
+  color: var(--warn-sign);
+}
+.error {
+  color: var(--danger-solid);
+}
+.info {
+  color: var(--accent);
+}
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-2) var(--size-4);
+  font-size: var(--text-s);
+}
+.counts {
+  font-weight: 500;
+}
+.good {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: var(--text-s);
+}
+.good svg {
+  color: var(--ok);
+}

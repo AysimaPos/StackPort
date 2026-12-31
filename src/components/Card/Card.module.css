@@ -1,0 +1,52 @@
+/* A titled group: the words stand on the page, the box holds only the content. */
+.card {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+}
+.header {
+  display: flex;
+  align-self: start;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--size-1) var(--size-4);
+  min-height: 28px;
+  margin-bottom: 10px;
+  padding-inline: 2px;
+}
+.heading {
+  min-width: 0;
+  flex: 1 1 240px;
+}
+.title {
+  font-size: var(--text-l);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.description {
+  max-width: 76ch;
+  margin-top: 2px;
+  color: var(--fg-muted);
+  font-size: var(--text-s);
+}
+.actions {
+  display: flex;
+  max-width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-2);
+}
+.body {
+  container: card / inline-size;
+  min-width: 0;
+  grid-row: 2;
+  padding: var(--size-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--bg-elev);
+}

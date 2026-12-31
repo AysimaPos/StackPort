@@ -1,0 +1,187 @@
+.page {
+  composes: page from '../../styles/patterns.module.css';
+  gap: var(--size-8);
+}
+.page > :nth-child(2) {
+  margin-top: calc(var(--size-4) * -1);
+}
+.columns {
+  composes: columns from '../../styles/layout.module.css';
+}
+.stack {
+  composes: stack from '../../styles/layout.module.css';
+}
+.hint {
+  composes: hint from '../../styles/patterns.module.css';
+}
+.note {
+  composes: note from '../../styles/patterns.module.css';
+}
+.form {
+  composes: form from '../../styles/patterns.module.css';
+}
+.input {
+  composes: input from '../../styles/patterns.module.css';
+}
+.checks {
+  composes: checks from '../../styles/patterns.module.css';
+}
+.check {
+  composes: check from '../../styles/patterns.module.css';
+}
+.actions {
+  composes: actions from '../../styles/patterns.module.css';
+}
+.subTitle {
+  composes: subTitle from '../../styles/patterns.module.css';
+}
+.facts {
+  composes: facts from '../../styles/patterns.module.css';
+}
+.detail {
+  composes: path from '../../styles/patterns.module.css';
+}
+.rows {
+  composes: rows from '../../styles/patterns.module.css';
+}
+.checks > .hint {
+  margin: -8px 60px 10px 0;
+  font-size: var(--text-xs);
+}
+.checks > .hint + .check {
+  border-top: 1px solid var(--border);
+}
+/* The switch that opens a card sits on its first line. */
+.lead {
+  composes: check from '../../styles/patterns.module.css';
+  min-height: 0;
+}
+.lead + .hint {
+  margin-top: 2px;
+  padding-right: 56px;
+}
+.note {
+  margin-top: var(--size-3);
+}
+.section,
+.fieldset {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  margin: var(--size-4) 0 0;
+  padding: var(--size-4) 0 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+/* A legend is laid out before the grid starts, so the line and the gap are its own. */
+.fieldset {
+  display: block;
+  margin-top: 14px;
+  padding-top: 14px;
+}
+.fieldset > legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+}
+.fieldset > legend + * {
+  clear: both;
+}
+.section > .rows {
+  margin-top: 0;
+}
+.form ~ .section,
+.facts + .section {
+  margin-top: var(--size-4);
+}
+.fieldset .checks {
+  margin-bottom: -12px;
+  border-top: 0;
+}
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-3);
+}
+.tlds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tlds > li {
+  padding: 1px 8px;
+  border-radius: var(--radius-s);
+  background: var(--bg-sunken);
+}
+.row {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--size-3);
+}
+.row > :first-child {
+  flex: 1;
+}
+.rows ~ .hint {
+  margin-top: var(--size-4);
+}
+.rows + .actions,
+.note + .actions {
+  margin-top: 10px;
+}
+.rowName {
+  font-size: var(--text-s);
+  font-weight: 500;
+}
+.consequences,
+.checklist {
+  composes: rows from '../../styles/patterns.module.css';
+  margin: 0;
+}
+.consequence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--size-3);
+}
+.checklist {
+  counter-reset: step;
+}
+.checklist > li::before {
+  width: 18px;
+  flex: none;
+  color: var(--fg-faint);
+  content: counter(step);
+  counter-increment: step;
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+}
+.checklist .row > :first-child {
+  flex: 0 1 auto;
+}
+.pending {
+  display: grid;
+  gap: var(--size-3);
+}
+.danger {
+  grid-column: 1 / -1;
+}
+.dangerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-2) var(--size-6);
+}
+.dangerRow .hint {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+.dangerRow + .dangerRow {
+  margin-top: var(--size-3);
+  padding-top: var(--size-3);
+  border-top: 1px solid var(--border);
+}

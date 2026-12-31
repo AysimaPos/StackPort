@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"]
+  },
+  "include": ["src"],
+  // `vite.config.ts` lives in its own project. The reference is what an editor and `tsc -b`
+  // follow; `tsc -p` ignores it, so `package.json`'s `typecheck` and `build` run that project
+  // as a second `tsc --noEmit -p` rather than switching to `tsc -b` — which, for a `composite`
+  // project, must emit (`composite` + `noEmit` is rejected outright) and would leave
+  // `vite.config.js`, `vite.config.d.ts` and two `.tsbuildinfo` files in the repository root.
+  "references": [{ "path": "./tsconfig.node.json" }]
+}

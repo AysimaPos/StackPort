@@ -1,0 +1,42 @@
+/* The first line keeps its height when the question opens under it. */
+.row {
+  display: grid;
+  min-width: 0;
+  grid-template-rows: minmax(40px, auto);
+  grid-template-columns: 104px 104px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--size-4);
+  padding: var(--size-2) var(--size-4) var(--size-2) var(--size-5);
+}
+.row + .row {
+  border-top: 1px solid var(--border);
+}
+.version {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+.state,
+.marks {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+/* One width for every action, so their words stand under each other. */
+.action {
+  display: grid;
+  min-width: 92px;
+}
+.unused {
+  color: var(--fg-muted);
+  font-size: var(--text-s);
+  text-align: right;
+}
+
+@container packages (max-width: 860px) {
+  .row {
+    grid-template-columns: 88px 84px minmax(0, 1fr) auto;
+    column-gap: var(--size-3);
+  }
+}

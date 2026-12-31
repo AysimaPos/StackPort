@@ -1,0 +1,141 @@
+.page {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  gap: var(--size-3);
+}
+.layout {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--size-6);
+}
+.sources {
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: none;
+}
+.sources > div + div {
+  margin-top: var(--size-5);
+}
+.group {
+  margin: 0 10px 4px;
+  color: var(--fg-faint);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+.source {
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: var(--radius-m);
+  background: transparent;
+  color: var(--fg-muted);
+  font-size: var(--text-s);
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+.source:hover {
+  background: var(--bg-hover);
+  color: var(--fg);
+}
+.source:focus-visible {
+  outline-offset: -2px;
+}
+.active,
+.active:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+}
+.viewer {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--bg-elev);
+}
+/* Nothing picked yet: the invitation stands in the middle of the empty viewer. */
+.viewer > :only-child {
+  flex: 1;
+  justify-content: center;
+  background: transparent;
+}
+.toolbar {
+  display: flex;
+  min-height: 48px;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px var(--size-3);
+  padding: 8px 10px 8px var(--size-4);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--text-s);
+}
+.follow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.note {
+  color: var(--fg-muted);
+}
+.spacer {
+  flex: 1;
+}
+.pane {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  margin: 0;
+  padding: var(--size-3) var(--size-4);
+  overflow: auto;
+  overscroll-behavior: none;
+  background: var(--bg-field);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+@container workspace (max-width: 700px) {
+  .page {
+    height: auto;
+    min-height: 100%;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sources {
+    display: flex;
+    max-height: 180px;
+    flex-wrap: wrap;
+    gap: var(--size-3);
+  }
+  .sources > div {
+    min-width: 0;
+    flex: 1 1 150px;
+  }
+  .sources > div + div {
+    margin-top: 0;
+  }
+  .viewer {
+    min-height: 420px;
+  }
+  .spacer {
+    display: none;
+  }
+}

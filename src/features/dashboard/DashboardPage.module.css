@@ -1,0 +1,19 @@
+.page {
+  composes: page from '../../styles/patterns.module.css';
+  gap: var(--size-8);
+}
+/* The header's own space is enough above the route. */
+.page > :nth-child(2) {
+  margin-top: calc(var(--size-5) * -1);
+}
+.routeSkeleton {
+  display: block;
+  height: 236px;
+  border-radius: var(--radius-xl);
+}
+.columns {
+  composes: columns from '../../styles/layout.module.css';
+}
+.column {
+  composes: stack from '../../styles/layout.module.css';
+}

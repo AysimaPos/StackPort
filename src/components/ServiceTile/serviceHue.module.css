@@ -1,0 +1,19 @@
+/* `--tile` is the colour of the service named by the class (`serviceHue`). */
+.dns {
+  --tile: var(--hue-dns);
+}
+.nginx {
+  --tile: var(--hue-nginx);
+}
+.php {
+  --tile: var(--hue-php);
+}
+.mysql {
+  --tile: var(--hue-mysql);
+}
+.ssl {
+  --tile: var(--hue-ssl);
+}
+.tool {
+  --tile: var(--hue-tool);
+}

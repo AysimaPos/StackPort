@@ -1,0 +1,24 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--size-2);
+  padding: var(--size-10) var(--size-6);
+  border-radius: var(--radius-l);
+  background: var(--bg-sunken);
+  color: var(--fg-muted);
+  text-align: center;
+}
+.title {
+  color: var(--fg);
+  font-size: var(--text-m);
+  font-weight: 600;
+}
+.body {
+  max-width: 52ch;
+  font-size: var(--text-s);
+}
+.empty > button,
+.empty > a {
+  margin-top: var(--size-2);
+}

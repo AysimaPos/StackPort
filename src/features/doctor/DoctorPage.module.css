@@ -1,0 +1,102 @@
+.page {
+  composes: page from '../../styles/patterns.module.css';
+}
+.hint {
+  composes: hint from '../../styles/patterns.module.css';
+}
+.actions {
+  composes: retry from '../../styles/patterns.module.css';
+}
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px var(--size-4);
+  padding-inline: 2px;
+  margin-bottom: -14px;
+}
+.counts {
+  font-size: var(--text-l);
+  font-weight: 600;
+}
+.checkedAt {
+  color: var(--fg-muted);
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+}
+.findings {
+  display: grid;
+  padding: 0 var(--size-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--bg-elev);
+}
+.findings > li + li {
+  border-top: 1px solid var(--border);
+}
+/* The badge column is as wide as its longest word, so every title starts on one line. */
+.finding {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 66px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--size-2) var(--size-4);
+  padding: var(--size-4) 0;
+}
+.finding > :first-child {
+  justify-self: start;
+}
+.findingBody {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+.findingTitle {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.findingActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.admin {
+  order: -1;
+  color: var(--fg-muted);
+  font-size: var(--text-xs);
+}
+.command {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+  margin-top: var(--size-3);
+}
+.commandTitle {
+  font-size: var(--text-s);
+  font-weight: 500;
+}
+.commandRow {
+  composes: pre from '../../styles/patterns.module.css';
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-3);
+  margin-top: 6px;
+  padding-block: 6px;
+}
+.commandText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@container workspace (max-width: 620px) {
+  .finding {
+    grid-template-columns: 66px minmax(0, 1fr);
+  }
+  .findingActions {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}

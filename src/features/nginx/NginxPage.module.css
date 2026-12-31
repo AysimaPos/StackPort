@@ -1,0 +1,40 @@
+.page {
+  composes: page from '../../styles/patterns.module.css';
+  gap: var(--size-8);
+}
+.page > :nth-child(2) {
+  margin-top: calc(var(--size-4) * -1);
+}
+.grid {
+  composes: editorLayout from '../../styles/layout.module.css';
+}
+.facts {
+  composes: facts from '../../styles/patterns.module.css';
+}
+.hint {
+  composes: hint from '../../styles/patterns.module.css';
+}
+.form {
+  composes: form from '../../styles/patterns.module.css';
+}
+.input {
+  composes: input from '../../styles/patterns.module.css';
+}
+.select {
+  composes: select from '../../styles/patterns.module.css';
+}
+.checks {
+  composes: checks from '../../styles/patterns.module.css';
+}
+.check {
+  composes: check from '../../styles/patterns.module.css';
+}
+.actions {
+  composes: actions from '../../styles/patterns.module.css';
+}
+.path {
+  composes: path from '../../styles/patterns.module.css';
+}
+.retry {
+  composes: retry from '../../styles/patterns.module.css';
+}

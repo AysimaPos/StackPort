@@ -1,0 +1,89 @@
+.page {
+  composes: page from '../../styles/patterns.module.css';
+  gap: var(--size-8);
+}
+.page > :nth-child(2) {
+  margin-top: calc(var(--size-4) * -1);
+}
+.columns {
+  composes: columns from '../../styles/layout.module.css';
+}
+.stack {
+  composes: stack from '../../styles/layout.module.css';
+}
+.facts {
+  composes: facts from '../../styles/patterns.module.css';
+}
+.hint {
+  composes: hint from '../../styles/patterns.module.css';
+}
+.input {
+  composes: input from '../../styles/patterns.module.css';
+}
+.actions {
+  composes: actions from '../../styles/patterns.module.css';
+}
+.retry {
+  composes: retry from '../../styles/patterns.module.css';
+}
+.pre {
+  composes: pre from '../../styles/patterns.module.css';
+}
+.list {
+  composes: rows from '../../styles/patterns.module.css';
+}
+/* A field that shares its line with the button that uses it. */
+.inline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--size-2);
+}
+/* An error message under the field must not pull the button down with it. */
+.inline:has([role='alert']) {
+  align-items: center;
+}
+.addTld,
+.resolver {
+  display: grid;
+  gap: var(--size-2);
+  margin-top: 10px;
+  padding-top: var(--size-4);
+  border-top: 1px solid var(--border);
+}
+.resolver + .actions {
+  border-top: 0;
+  padding-top: var(--size-2);
+}
+.addTld {
+  margin-top: var(--size-4);
+}
+.result {
+  display: grid;
+  gap: var(--size-3);
+  margin-top: var(--size-4);
+  padding-top: var(--size-4);
+  border-top: 1px solid var(--border);
+}
+.note {
+  composes: hint from '../../styles/patterns.module.css';
+  margin-top: var(--size-4);
+}
+.rowMain {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-2) var(--size-3);
+}
+.rowTld {
+  font-weight: 600;
+}
+.rowSpacer {
+  flex: 1;
+}
+.foreign {
+  display: grid;
+  gap: var(--size-2);
+  margin: var(--size-2) 0 var(--size-1);
+}

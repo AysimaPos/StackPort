@@ -1,0 +1,66 @@
+@layer patterns {
+  /* Groups in two columns when they fit. Neighbours share their title row, so the boxes start on
+     one line however long the descriptions are. The gap between rows is a margin because a row
+     gap would also open up between a title and its box. */
+  .cards,
+  .editorLayout {
+    display: grid;
+    min-width: 0;
+    column-gap: var(--size-6);
+    margin-bottom: calc(var(--size-8) * -1);
+  }
+  .cards {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(
+        min(100%, max(var(--card-min-width, 420px), calc((100% - var(--size-6)) / 2))),
+        1fr
+      )
+    );
+  }
+  .cards > *,
+  .editorLayout > * {
+    min-width: 0;
+    grid-row: span 2;
+    margin-bottom: var(--size-8);
+  }
+  .cards > .wide {
+    grid-column: 1 / -1;
+  }
+
+  /* Two independent columns, each a `stack` of groups that keep their own height. */
+  .columns {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--size-8) var(--size-6);
+  }
+  @container workspace (min-width: 860px) {
+    .columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .stack {
+    display: grid;
+    min-width: 0;
+    align-content: start;
+    gap: var(--size-8);
+  }
+
+  /* Keep an editor readable before placing a settings form beside it. */
+  .editorLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @container workspace (min-width: 1000px) {
+    .editorLayout {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+/* Outside the layer: this one has to win over the card's own rows. */
+.cards > section,
+.editorLayout > section {
+  grid-template-rows: subgrid;
+}

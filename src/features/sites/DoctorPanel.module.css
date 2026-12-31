@@ -1,0 +1,148 @@
+.hint {
+  composes: hint from '../../styles/patterns.module.css';
+}
+.envRows {
+  composes: rows from '../../styles/patterns.module.css';
+}
+
+.panel {
+  display: grid;
+  min-width: 0;
+  gap: var(--size-3);
+}
+.panelHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-2) var(--size-4);
+}
+.panelHeading {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--size-2);
+}
+.panelTitle {
+  font-size: var(--text-l);
+  font-weight: 600;
+}
+.panelDomain {
+  color: var(--fg-muted);
+  overflow-wrap: anywhere;
+}
+.panelActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.checkedAt {
+  margin-right: 6px;
+  color: var(--fg-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.findings {
+  display: grid;
+}
+.finding {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 66px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--size-2) var(--size-3);
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.finding > :first-child {
+  justify-self: start;
+}
+.findingBody {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+.findingTitle {
+  font-size: var(--text-s);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.findingAction {
+  display: flex;
+  justify-content: flex-end;
+}
+.running {
+  color: var(--fg-muted);
+  font-size: var(--text-s);
+}
+.command {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+  margin-top: var(--size-2);
+}
+.commandRow {
+  composes: pre from '../../styles/patterns.module.css';
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-3);
+  margin-top: 6px;
+  padding-block: 6px;
+}
+.commandText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.envCard {
+  min-width: 0;
+}
+.envRow {
+  display: grid;
+  grid-template-columns: minmax(150px, 26%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px var(--size-3);
+}
+.envKey {
+  overflow-wrap: anywhere;
+}
+.envValues {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--size-2);
+}
+.envLabel {
+  color: var(--fg-muted);
+  font-size: var(--text-xs);
+}
+.envValue {
+  min-width: 0;
+  margin-right: var(--size-3);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.envActions {
+  composes: actions from '../../styles/patterns.module.css';
+}
+.envRows + .envActions {
+  margin-top: 10px;
+}
+@container site (max-width: 620px) {
+  .finding {
+    grid-template-columns: 66px minmax(0, 1fr);
+  }
+  .findingAction {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+  .envRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .envKey {
+    grid-column: 1 / -1;
+  }
+}

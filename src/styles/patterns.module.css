@@ -1,0 +1,198 @@
+/* The shapes every page is made of. Page modules `composes` these, so a row, a form or a code
+   box looks the same wherever it appears and is changed in one place. */
+@layer patterns {
+  .page {
+    display: grid;
+    min-width: 0;
+    align-content: start;
+    gap: var(--size-6);
+  }
+
+  .hint {
+    max-width: 76ch;
+    margin: 0;
+    color: var(--fg-muted);
+    font-size: var(--text-s);
+  }
+
+  .note {
+    margin: 0;
+    padding: 10px var(--size-3);
+    border-radius: var(--radius-m);
+    background: var(--bg-sunken);
+    color: var(--fg-muted);
+    font-size: var(--text-s);
+  }
+
+  .warning {
+    margin: 0;
+    padding: 10px var(--size-3);
+    border-radius: var(--radius-m);
+    background: var(--warn-soft);
+    color: var(--warn);
+    font-size: var(--text-s);
+  }
+
+  /* Name on the left, value on the right of it, a hairline between two facts. */
+  .facts {
+    display: grid;
+    grid-template-columns: minmax(max-content, 28%) minmax(0, 1fr);
+    margin: -10px 0 0;
+    font-size: var(--text-s);
+  }
+  .facts:last-child,
+  .rows:last-child {
+    margin-bottom: -10px;
+  }
+  .facts dt,
+  .facts dd {
+    min-width: 0;
+    margin: 0;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+  }
+  .facts dt {
+    padding-right: var(--size-5);
+    color: var(--fg-muted);
+  }
+  .facts dd {
+    overflow-wrap: anywhere;
+    user-select: text;
+  }
+  .facts dt:first-of-type,
+  .facts dt:first-of-type + dd {
+    border-top: 0;
+  }
+
+  .path {
+    min-width: 0;
+    color: var(--fg-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    overflow-wrap: anywhere;
+    user-select: text;
+  }
+
+  .pre {
+    max-width: 100%;
+    margin: 0;
+    padding: 10px var(--size-3);
+    overflow: auto;
+    border-radius: var(--radius-m);
+    background: var(--bg-sunken);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    user-select: text;
+  }
+
+  .form {
+    display: grid;
+    min-width: 0;
+  }
+
+  .input {
+    width: 100%;
+    min-width: 0;
+    color: var(--fg);
+    font: inherit;
+  }
+
+  .select {
+    max-width: 100%;
+    min-height: 32px;
+    padding: 4px 30px 4px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-m);
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--bg-control) var(--select-chevron) right 8px center / 14px 14px no-repeat;
+    color: var(--fg);
+    font: inherit;
+    font-size: var(--text-s);
+    text-overflow: ellipsis;
+  }
+
+  .checks {
+    display: grid;
+    border-top: 1px solid var(--border);
+  }
+
+  /* A switch row: the words lead, the switch closes the line. The input stays first in the
+     document, which is the order a label is read in. */
+  .check {
+    display: flex;
+    min-height: 40px;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--size-4);
+    font-size: var(--text-s);
+  }
+  .checks > .check + .check {
+    border-top: 1px solid var(--border);
+  }
+  .check:has(input:disabled) {
+    color: var(--fg-faint);
+  }
+
+  /* The buttons that close a group. */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--size-2);
+    margin-top: var(--size-1);
+    padding-top: var(--size-4);
+    border-top: 1px solid var(--border);
+  }
+  /* An editor or code box already ends in a line of its own. */
+  [role='region'] + .actions,
+  pre + .actions {
+    margin-top: 0;
+    padding-top: var(--size-3);
+    border-top: 0;
+  }
+
+  .retry {
+    display: flex;
+    gap: var(--size-2);
+  }
+
+  .rows {
+    display: grid;
+    margin: -10px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rows > li {
+    min-width: 0;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+  }
+  .rows > li:first-child {
+    border-top: 0;
+  }
+
+  .subTitle {
+    margin: 0;
+    font-size: var(--text-s);
+    font-weight: 600;
+  }
+
+  @container card (max-width: 420px) {
+    .facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .facts dt {
+      padding-bottom: 0;
+    }
+    .facts dd {
+      padding-top: 2px;
+      border-top: 0;
+    }
+  }
+}

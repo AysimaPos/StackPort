@@ -1,0 +1,44 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  min-height: 72px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-2) var(--size-5);
+  /* The veil spans the sheet, the words line up with the groups below. */
+  margin-inline: calc(var(--page-inset) * -1);
+  padding: 14px var(--page-inset) 10px;
+  background: var(--sheet-veil);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+.identity {
+  display: flex;
+  min-width: 240px;
+  flex: 1;
+  align-items: center;
+  gap: var(--size-3);
+}
+.copy {
+  min-width: 0;
+}
+.title {
+  font-size: var(--text-title);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.description {
+  max-width: 76ch;
+  color: var(--fg-muted);
+  font-size: var(--text-s);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-2);
+}

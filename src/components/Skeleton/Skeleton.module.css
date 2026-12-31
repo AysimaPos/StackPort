@@ -1,0 +1,32 @@
+.skeleton {
+  display: block;
+  min-width: 40px;
+  min-height: 12px;
+  border-radius: var(--radius-s);
+  background-color: light-dark(#e9e9ef, #2f303a);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--bg-elev) 70%, var(--bg-sunken)) 50%,
+    transparent 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 200px 100%;
+  animation: sweep 1.4s ease-in-out infinite;
+}
+.circle {
+  border-radius: var(--radius-pill);
+}
+@keyframes sweep {
+  from {
+    background-position: -200px 0;
+  }
+  to {
+    background-position: calc(100% + 200px) 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

@@ -1,0 +1,44 @@
+# macOS
+.DS_Store
+._*
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.swp
+
+# Claude Code local settings and personal notes
+.claude/settings.local.json
+CLAUDE.local.md
+.private/
+
+# Superpowers scratch (SDD ledgers, briefs) and git worktrees
+.superpowers/
+.worktrees/
+
+# Node dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+
+# Rust / Tauri build output
+src-tauri/target/
+src-tauri/gen/
+
+# TypeScript incremental build state (`tsc -b`, which nothing in package.json runs)
+*.tsbuildinfo
+
+# Local overrides
+*.local

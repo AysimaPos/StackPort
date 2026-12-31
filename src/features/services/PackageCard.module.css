@@ -1,0 +1,43 @@
+.card {
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  grid-template-columns: 236px minmax(0, 1fr);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--bg-elev);
+}
+/* The header carries the colour of its service, which is what tells the packages apart. */
+.header {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: var(--size-4);
+  padding: var(--size-3) var(--size-4);
+  border-right: 1px solid var(--border);
+  background: light-dark(
+    color-mix(in srgb, var(--tile) 9%, var(--bg-elev)),
+    color-mix(in srgb, var(--tile) 17%, var(--bg-elev))
+  );
+}
+.identity {
+  min-width: 0;
+}
+.name {
+  font-size: var(--text-m);
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.kind {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: var(--text-xs);
+  line-height: 1.25;
+}
+.versions {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

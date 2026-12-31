@@ -1,0 +1,78 @@
+.editor {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--bg-field);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+.editor[data-readonly='true'] {
+  background: var(--bg-sunken);
+}
+.editor:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+.editor :global(.cm-editor) {
+  max-height: 56vh;
+}
+.editor :global(.cm-editor.cm-focused) {
+  outline: none;
+}
+.editor :global(.cm-scroller) {
+  overflow: auto;
+  font-family: inherit;
+  line-height: 1.65;
+}
+.editor :global(.cm-content) {
+  padding: 10px 0;
+  color: var(--fg);
+  caret-color: var(--fg);
+}
+.editor :global(.cm-gutters) {
+  border: 0;
+  background: transparent;
+  color: var(--fg-faint);
+}
+.editor :global(.cm-lineNumbers .cm-gutterElement) {
+  padding: 0 10px 0 14px;
+}
+.editor :global(.cm-activeLine),
+.editor :global(.cm-activeLineGutter) {
+  background: transparent;
+}
+.editor :global(.cm-focused .cm-activeLine),
+.editor :global(.cm-focused .cm-activeLineGutter) {
+  background: light-dark(rgb(58 91 217 / 0.06), rgb(154 171 255 / 0.08));
+}
+.editor :global(.cm-selectionBackground),
+.editor :global(.cm-content ::selection) {
+  background: var(--accent-soft-hover) !important;
+}
+.editor :global(.cm-cursor) {
+  border-left-color: var(--fg);
+}
+.editor :global(.tok-comment) {
+  color: var(--fg-faint);
+}
+.editor :global(.tok-keyword),
+.editor :global(.tok-atom),
+.editor :global(.tok-bool) {
+  color: var(--accent);
+}
+.editor :global(.tok-string),
+.editor :global(.tok-string2) {
+  color: light-dark(#a24a12, #f0a877);
+}
+.editor :global(.tok-number) {
+  color: light-dark(#7545c6, #c3a6f7);
+}
+.editor :global(.tok-heading),
+.editor :global(.tok-propertyName),
+.editor :global(.tok-definition) {
+  color: light-dark(#7545c6, #c3a6f7);
+  font-weight: 600;
+}
+.editor :global(.tok-variableName) {
+  color: light-dark(#1c6fa6, #7cc3f2);
+}

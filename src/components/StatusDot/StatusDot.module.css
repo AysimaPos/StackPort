@@ -1,0 +1,29 @@
+/* The shape says the state as well as the colour: disc, ring, square. */
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+}
+.running {
+  background: var(--dot-ok, var(--ok));
+}
+.stopped {
+  border: 1.5px solid var(--dot-idle, var(--idle));
+}
+.failed {
+  border-radius: 2px;
+  background: var(--dot-danger, var(--danger-solid));
+  transform: rotate(45deg) scale(0.9);
+}
+.starting,
+.stopping {
+  background: var(--dot-warn, var(--warn-sign));
+  animation: pulse 1s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}

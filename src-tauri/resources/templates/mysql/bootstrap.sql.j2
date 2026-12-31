@@ -1,0 +1,5 @@
+-- StackPort: executed once at data-directory initialization. TCP clients (phpMyAdmin, Laravel)
+-- connect as root@127.0.0.1, which --initialize-insecure does not create.
+CREATE USER IF NOT EXISTS 'root'@'127.0.0.1' IDENTIFIED BY '';
+GRANT ALL PRIVILEGES ON *.* TO 'root'@'127.0.0.1' WITH GRANT OPTION;
+FLUSH PRIVILEGES;

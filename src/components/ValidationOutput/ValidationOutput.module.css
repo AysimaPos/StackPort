@@ -1,0 +1,41 @@
+.box {
+  display: grid;
+  gap: var(--size-1);
+  padding: var(--size-3) var(--size-4);
+  border-radius: var(--radius-l);
+  font-size: var(--text-s);
+  overflow-wrap: anywhere;
+}
+.danger {
+  background: var(--danger-soft);
+}
+.info {
+  background: var(--accent-soft);
+}
+.title {
+  margin: 0;
+  font-weight: 600;
+}
+.danger .title {
+  color: var(--danger);
+}
+.message,
+.hint {
+  margin: 0;
+}
+.hint {
+  color: var(--fg-muted);
+}
+.details {
+  max-height: 240px;
+  margin: 6px 0 0;
+  padding: var(--size-2) var(--size-3);
+  overflow: auto;
+  border-radius: var(--radius-m);
+  background: var(--bg-elev);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  user-select: text;
+}

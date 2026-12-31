@@ -1,0 +1,43 @@
+.page {
+  composes: page from '../../styles/patterns.module.css';
+}
+.content {
+  display: grid;
+  min-width: 0;
+  gap: var(--size-5);
+}
+.grid {
+  composes: cards from '../../styles/layout.module.css';
+}
+.wide {
+  composes: wide from '../../styles/layout.module.css';
+}
+.hint {
+  composes: hint from '../../styles/patterns.module.css';
+}
+.form {
+  composes: form from '../../styles/patterns.module.css';
+}
+.input {
+  composes: input from '../../styles/patterns.module.css';
+}
+.checks {
+  composes: checks from '../../styles/patterns.module.css';
+}
+.check {
+  composes: check from '../../styles/patterns.module.css';
+}
+.actions {
+  composes: actions from '../../styles/patterns.module.css';
+}
+.path {
+  composes: path from '../../styles/patterns.module.css';
+}
+.retry {
+  composes: retry from '../../styles/patterns.module.css';
+}
+.extensions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

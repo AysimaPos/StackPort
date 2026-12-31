@@ -1,0 +1,29 @@
+.bar {
+  composes: note from '../../styles/patterns.module.css';
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-2) var(--size-4);
+  background: light-dark(#eeeef3, #2a2b34);
+}
+.summary {
+  min-width: 0;
+  flex: 1 1 280px;
+}
+.list {
+  composes: rows from '../../styles/patterns.module.css';
+  margin: 0;
+}
+.item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--size-4);
+}
+.size {
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+.note {
+  composes: hint from '../../styles/patterns.module.css';
+}

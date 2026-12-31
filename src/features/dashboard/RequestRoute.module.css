@@ -1,0 +1,282 @@
+.route {
+  --dot-ok: var(--night-ok);
+  --dot-warn: var(--night-warn);
+  --dot-danger: var(--night-danger);
+  --dot-idle: var(--night-idle);
+  container: route / inline-size;
+  display: grid;
+  gap: 34px;
+  padding: 26px 28px 28px;
+  border-radius: var(--radius-xl);
+  background: var(--night);
+  color: var(--night-fg);
+}
+.route :focus-visible {
+  outline-color: var(--night-fg);
+}
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--size-3) var(--size-6);
+}
+.words {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+.headline {
+  max-width: 34ch;
+  font-size: var(--text-hero);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.detail {
+  margin-top: 4px;
+  color: var(--night-muted);
+  font-size: var(--text-m);
+  overflow-wrap: anywhere;
+}
+.actions {
+  display: flex;
+  max-width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-2);
+}
+.select {
+  max-width: 260px;
+  min-height: 32px;
+  padding: 4px 30px 4px 12px;
+  border: 1px solid var(--night-line);
+  border-radius: var(--radius-m);
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--night-raised) var(--select-chevron) right 9px center / 14px 14px no-repeat;
+  color: var(--night-fg);
+  font: inherit;
+  font-size: var(--text-s);
+  text-overflow: ellipsis;
+}
+.route .next,
+.nextLink {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  padding: 5px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-m);
+  background: var(--night-fg);
+  box-shadow: none;
+  color: #26283f;
+  font-size: var(--text-s);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: background-color var(--transition);
+}
+.route .next:hover:not(:disabled),
+.nextLink:hover {
+  background: #ffffff;
+}
+
+/* A map read from left to right: each stop owns the stretch of line to the next one. */
+.stops {
+  display: flex;
+  min-width: 0;
+}
+.stop {
+  --hue: var(--night-raised);
+  position: relative;
+  min-width: 0;
+  flex: 1 1 0;
+}
+.stop:last-child {
+  flex: 0 0 auto;
+}
+.dns {
+  --hue: var(--hue-dns);
+}
+.nginx {
+  --hue: var(--hue-nginx);
+}
+.php {
+  --hue: var(--hue-php);
+}
+.mysql {
+  --hue: var(--hue-mysql);
+}
+.stop[data-next='dns'] {
+  --next: var(--hue-dns);
+}
+.stop[data-next='nginx'] {
+  --next: var(--hue-nginx);
+}
+.stop[data-next='php'] {
+  --next: var(--hue-php);
+}
+.stop[data-next='mysql'] {
+  --next: var(--hue-mysql);
+}
+.stop:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 23px;
+  right: 10px;
+  left: 58px;
+  height: 3px;
+  border-radius: 2px;
+}
+.stop[data-line='open']::before {
+  background: linear-gradient(90deg, var(--hue), var(--next));
+}
+.browser[data-line='open']::before {
+  background: linear-gradient(90deg, var(--night-idle), var(--next));
+}
+.stop[data-line='cut']::before {
+  background: repeating-linear-gradient(90deg, var(--night-line) 0 5px, transparent 5px 12px);
+}
+/* The request itself: one light runs down the open part of the line, once. */
+.stop[data-line='open']::after {
+  content: '';
+  position: absolute;
+  top: 23px;
+  right: 10px;
+  left: 58px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #ffffff) 0 0 / 64px 100% no-repeat;
+  opacity: 0;
+  animation: travel 420ms linear 1;
+}
+.stop:nth-child(1)::after {
+  animation-delay: 350ms;
+}
+.stop:nth-child(2)::after {
+  animation-delay: 770ms;
+}
+.stop:nth-child(3)::after {
+  animation-delay: 1190ms;
+}
+.stop:nth-child(4)::after {
+  animation-delay: 1610ms;
+}
+@keyframes travel {
+  from {
+    background-position: -64px 0;
+    opacity: 1;
+  }
+  to {
+    background-position: calc(100% + 64px) 0;
+    opacity: 1;
+  }
+}
+
+.body {
+  position: relative;
+  display: grid;
+  width: fit-content;
+  max-width: calc(100% - 12px);
+  justify-items: start;
+  border-radius: var(--radius-m);
+  color: inherit;
+}
+.stop:last-child .body {
+  max-width: none;
+}
+.tile {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  margin-bottom: 14px;
+  border: 1.5px solid var(--night-line);
+  border-radius: 13px;
+  color: var(--night-idle);
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease;
+}
+.stop[data-lit='true'] .tile {
+  border-color: transparent;
+  background: var(--hue);
+  color: #ffffff;
+}
+.stop[data-stuck='true'] .tile {
+  border-color: var(--night-danger);
+  color: var(--night-danger);
+}
+.stop[data-stuck='true'][data-lit='true'] .tile {
+  color: #ffffff;
+}
+a.body:hover .name {
+  text-decoration: underline;
+  text-decoration-color: var(--night-idle);
+  text-underline-offset: 3px;
+}
+.name {
+  max-width: 100%;
+  font-size: var(--text-l);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  color: var(--night-muted);
+  font-size: var(--text-s);
+}
+.meta {
+  max-width: 100%;
+  color: var(--night-muted);
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* No room for five names beside each other: the same map, read downwards. */
+@container route (max-width: 620px) {
+  .stops {
+    flex-direction: column;
+  }
+  .stop,
+  .stop:last-child {
+    flex: none;
+    padding-bottom: 22px;
+  }
+  .stop:last-child {
+    padding-bottom: 0;
+  }
+  .stop:not(:last-child)::before {
+    top: 52px;
+    right: auto;
+    bottom: 4px;
+    left: 23px;
+    width: 3px;
+    height: auto;
+  }
+  .stop[data-line]::after {
+    content: none;
+  }
+  .stop[data-line='open']::before {
+    background: linear-gradient(180deg, var(--hue), var(--next));
+  }
+  .stop[data-line='cut']::before {
+    background: repeating-linear-gradient(180deg, var(--night-line) 0 4px, transparent 4px 8px);
+  }
+  .body {
+    width: 100%;
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 14px;
+  }
+  .tile {
+    margin-bottom: 0;
+    grid-row: 1 / span 3;
+  }
+}
